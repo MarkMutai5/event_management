@@ -26,7 +26,7 @@ class MailSenderConfig(
     private val mailProperties: MailSenderConfigProperties
 ) {
     @Bean
-    fun CustomMailSender(): JavaMailSender {
+    fun customMailSender(): JavaMailSender {
         val mailSender = JavaMailSenderImpl()
         mailSender.host = mailProperties.host
         mailSender.port = mailProperties.port

@@ -1,9 +1,6 @@
 package com.example.eventmgt.services
 
-import com.example.eventmgt.dtos.ResponseDTO
-import com.example.eventmgt.dtos.UserDTO
 import org.slf4j.LoggerFactory
-import org.springframework.http.ResponseEntity
 import org.springframework.mail.SimpleMailMessage
 import org.springframework.mail.javamail.JavaMailSender
 import org.springframework.stereotype.Service
@@ -42,8 +39,8 @@ class NotificationService(
     private fun sendEmailNotification(email: String, notificationType: String) {
         val message = SimpleMailMessage()
 
-        message.setSubject("Account Creation")
-        message.setText("Your account has been successfully created")
+        message.subject = "Account Creation"
+        message.text = "Your account has been successfully created"
         message.setTo(email)
 
         emailSender.send(message)
